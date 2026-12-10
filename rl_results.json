@@ -1,0 +1,1600 @@
+{
+ "config": {
+  "cmd": "study",
+  "n_train": 6000,
+  "n_test": 1000,
+  "n_ood": 600,
+  "n_shift": 600,
+  "seeds": 5,
+  "iters": 1500,
+  "cost": 0.05,
+  "variants": "",
+  "sweep": "0.02,0.15,0.3",
+  "out": "rl_results.json",
+  "policy_out": "rl_policy.npz",
+  "figs": "figs"
+ },
+ "describe": {
+  "ID (4-7 switches)": {
+   "episodes": 1000,
+   "avg_components": 17.6,
+   "ambiguous_share": 0.18,
+   "rules_top1_accuracy": 0.856,
+   "fault_mix": {
+    "link_down": 0.186,
+    "high_latency": 0.21,
+    "packet_loss": 0.202,
+    "congestion": 0.208,
+    "blackhole": 0.194
+   }
+  },
+  "UNSEEN LARGER (9-12 switches)": {
+   "episodes": 600,
+   "avg_components": 34.7,
+   "ambiguous_share": 0.263,
+   "rules_top1_accuracy": 0.78,
+   "fault_mix": {
+    "link_down": 0.193,
+    "high_latency": 0.203,
+    "packet_loss": 0.207,
+    "congestion": 0.175,
+    "blackhole": 0.222
+   }
+  },
+  "SHIFT blackhole-heavy": {
+   "episodes": 600,
+   "avg_components": 17.8,
+   "ambiguous_share": 0.372,
+   "rules_top1_accuracy": 0.64,
+   "fault_mix": {
+    "link_down": 0.1,
+    "high_latency": 0.08,
+    "packet_loss": 0.09,
+    "congestion": 0.087,
+    "blackhole": 0.643
+   }
+  },
+  "SHIFT latency-heavy": {
+   "episodes": 600,
+   "avg_components": 17.8,
+   "ambiguous_share": 0.242,
+   "rules_top1_accuracy": 0.837,
+   "fault_mix": {
+    "link_down": 0.087,
+    "high_latency": 0.64,
+    "packet_loss": 0.093,
+    "congestion": 0.098,
+    "blackhole": 0.082
+   }
+  }
+ },
+ "splits": {
+  "ID (4-7 switches)": {
+   "n": 1000,
+   "baselines": {
+    "rules": {
+     "n": 1000,
+     "accuracy": 0.89,
+     "probes": 0.0,
+     "reward": 0.89,
+     "acc_ambiguous": 0.3888888888888889,
+     "probes_ambiguous": 0.0,
+     "n_ambiguous": 180
+    },
+    "expert (hand-written)": {
+     "n": 1000,
+     "accuracy": 0.988,
+     "probes": 0.268,
+     "reward": 0.9745999999999999,
+     "acc_ambiguous": 0.9333333333333333,
+     "probes_ambiguous": 1.488888888888889,
+     "n_ambiguous": 180
+    },
+    "infogain (classical)": {
+     "n": 1000,
+     "accuracy": 0.97,
+     "probes": 1.794,
+     "reward": 0.8802999999999999,
+     "acc_ambiguous": 0.9333333333333333,
+     "probes_ambiguous": 4.016666666666667,
+     "n_ambiguous": 180
+    }
+   },
+   "learned": {
+    "RL from scratch": [
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.258,
+      "reward": 0.9770999999999999,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.6722222222222223,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.255,
+      "reward": 0.97725,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.6555555555555556,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.991,
+      "probes": 0.257,
+      "reward": 0.97815,
+      "acc_ambiguous": 0.95,
+      "probes_ambiguous": 0.6666666666666666,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.95,
+      "probes": 0.0,
+      "reward": 0.95,
+      "acc_ambiguous": 0.7222222222222222,
+      "probes_ambiguous": 0.0,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.989,
+      "probes": 0.255,
+      "reward": 0.97625,
+      "acc_ambiguous": 0.9388888888888889,
+      "probes_ambiguous": 0.6555555555555556,
+      "n_ambiguous": 180
+     }
+    ],
+    "Imitate + RL (MLP)": [
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.14,
+      "reward": 0.983,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.5055555555555555,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.148,
+      "reward": 0.9825999999999999,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.4666666666666667,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.266,
+      "reward": 0.9766999999999999,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.7166666666666667,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.129,
+      "reward": 0.9835499999999999,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.45555555555555555,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.082,
+      "reward": 0.9859,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.45555555555555555,
+      "n_ambiguous": 180
+     }
+    ],
+    "Imitate + RL (GNN)": [
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.104,
+      "reward": 0.9848,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.5055555555555555,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.4,
+      "reward": 0.9699999999999999,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 1.461111111111111,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.087,
+      "reward": 0.9856499999999999,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.48333333333333334,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.08,
+      "reward": 0.986,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.4444444444444444,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.991,
+      "probes": 0.097,
+      "reward": 0.98615,
+      "acc_ambiguous": 0.95,
+      "probes_ambiguous": 0.4666666666666667,
+      "n_ambiguous": 180
+     }
+    ],
+    "Imitate + RL (prior-randomized)": [
+     {
+      "n": 1000,
+      "accuracy": 0.984,
+      "probes": 0.115,
+      "reward": 0.97825,
+      "acc_ambiguous": 0.9111111111111111,
+      "probes_ambiguous": 0.45555555555555555,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.983,
+      "probes": 0.091,
+      "reward": 0.97845,
+      "acc_ambiguous": 0.9055555555555556,
+      "probes_ambiguous": 0.4444444444444444,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.984,
+      "probes": 0.078,
+      "reward": 0.9800999999999999,
+      "acc_ambiguous": 0.9111111111111111,
+      "probes_ambiguous": 0.43333333333333335,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.985,
+      "probes": 0.093,
+      "reward": 0.9803499999999999,
+      "acc_ambiguous": 0.9166666666666666,
+      "probes_ambiguous": 0.45555555555555555,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.99,
+      "probes": 0.093,
+      "reward": 0.98535,
+      "acc_ambiguous": 0.9444444444444444,
+      "probes_ambiguous": 0.45555555555555555,
+      "n_ambiguous": 180
+     }
+    ],
+    "Imitate + RL (no graph features)": [
+     {
+      "n": 1000,
+      "accuracy": 0.988,
+      "probes": 0.266,
+      "reward": 0.9747,
+      "acc_ambiguous": 0.9333333333333333,
+      "probes_ambiguous": 0.7166666666666667,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.988,
+      "probes": 0.251,
+      "reward": 0.97545,
+      "acc_ambiguous": 0.9333333333333333,
+      "probes_ambiguous": 0.6333333333333333,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.988,
+      "probes": 0.251,
+      "reward": 0.97545,
+      "acc_ambiguous": 0.9333333333333333,
+      "probes_ambiguous": 0.6333333333333333,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.987,
+      "probes": 0.251,
+      "reward": 0.97445,
+      "acc_ambiguous": 0.9277777777777778,
+      "probes_ambiguous": 0.6333333333333333,
+      "n_ambiguous": 180
+     },
+     {
+      "n": 1000,
+      "accuracy": 0.988,
+      "probes": 0.08,
+      "reward": 0.9839999999999999,
+      "acc_ambiguous": 0.9333333333333333,
+      "probes_ambiguous": 0.4444444444444444,
+      "n_ambiguous": 180
+     }
+    ]
+   },
+   "vs_expert": {
+    "RL from scratch": [
+     -0.0028499999999999997,
+     -0.01088375,
+     0.005761249999999993
+    ],
+    "Imitate + RL (MLP)": [
+     0.007750000000000003,
+     0.0004995000000000051,
+     0.015490000000000002
+    ],
+    "Imitate + RL (GNN)": [
+     0.007920000000000007,
+     0.0003895000000000081,
+     0.015891000000000002
+    ],
+    "Imitate + RL (prior-randomized)": [
+     0.0059000000000000025,
+     0.0010292500000000015,
+     0.011190499999999999
+    ],
+    "Imitate + RL (no graph features)": [
+     0.002209999999999995,
+     -0.0001905000000000057,
+     0.004909999999999996
+    ]
+   },
+   "by_kind": {
+    "rules": {
+     "congestion": 1.0,
+     "packet_loss": 1.0,
+     "link_down": 1.0,
+     "high_latency": 0.8047619047619048,
+     "blackhole": 0.6443298969072165
+    },
+    "expert (hand-written)": {
+     "congestion": 1.0,
+     "packet_loss": 1.0,
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "blackhole": 0.9381443298969072
+    },
+    "infogain (classical)": {
+     "congestion": 1.0,
+     "packet_loss": 0.9108910891089109,
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "blackhole": 0.9381443298969072
+    },
+    "RL from scratch": {
+     "link_down": 1.0,
+     "high_latency": 0.9609523809523809,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9494845360824742
+    },
+    "Imitate + RL (MLP)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9484536082474226
+    },
+    "Imitate + RL (GNN)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9494845360824742
+    },
+    "Imitate + RL (prior-randomized)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9237113402061856
+    },
+    "Imitate + RL (no graph features)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9371134020618557
+    }
+   }
+  },
+  "UNSEEN LARGER (9-12 switches)": {
+   "n": 600,
+   "baselines": {
+    "rules": {
+     "n": 600,
+     "accuracy": 0.8133333333333334,
+     "probes": 0.0,
+     "reward": 0.8133333333333334,
+     "acc_ambiguous": 0.2911392405063291,
+     "probes_ambiguous": 0.0,
+     "n_ambiguous": 158
+    },
+    "expert (hand-written)": {
+     "n": 600,
+     "accuracy": 0.98,
+     "probes": 0.47,
+     "reward": 0.9565000000000001,
+     "acc_ambiguous": 0.9240506329113924,
+     "probes_ambiguous": 1.7848101265822784,
+     "n_ambiguous": 158
+    },
+    "infogain (classical)": {
+     "n": 600,
+     "accuracy": 0.9716666666666667,
+     "probes": 2.1333333333333333,
+     "reward": 0.865,
+     "acc_ambiguous": 0.9240506329113924,
+     "probes_ambiguous": 4.19620253164557,
+     "n_ambiguous": 158
+    }
+   },
+   "learned": {
+    "RL from scratch": [
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.3,
+      "reward": 0.9633333333333334,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.7911392405063291,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9766666666666667,
+      "probes": 0.28833333333333333,
+      "reward": 0.96225,
+      "acc_ambiguous": 0.9113924050632911,
+      "probes_ambiguous": 0.7468354430379747,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9766666666666667,
+      "probes": 0.295,
+      "reward": 0.9619166666666669,
+      "acc_ambiguous": 0.9113924050632911,
+      "probes_ambiguous": 0.7721518987341772,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.915,
+      "probes": 0.0,
+      "reward": 0.915,
+      "acc_ambiguous": 0.6772151898734177,
+      "probes_ambiguous": 0.0,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.31333333333333335,
+      "reward": 0.9626666666666667,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.8417721518987342,
+      "n_ambiguous": 158
+     }
+    ],
+    "Imitate + RL (MLP)": [
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.21333333333333335,
+      "reward": 0.9676666666666667,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.6708860759493671,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.975,
+      "probes": 0.23,
+      "reward": 0.9635,
+      "acc_ambiguous": 0.9050632911392406,
+      "probes_ambiguous": 0.689873417721519,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.98,
+      "probes": 0.31333333333333335,
+      "reward": 0.9643333333333336,
+      "acc_ambiguous": 0.9240506329113924,
+      "probes_ambiguous": 0.8417721518987342,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.2,
+      "reward": 0.9683333333333334,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.6329113924050633,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.16,
+      "reward": 0.9703333333333334,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.6075949367088608,
+      "n_ambiguous": 158
+     }
+    ],
+    "Imitate + RL (GNN)": [
+     {
+      "n": 600,
+      "accuracy": 0.9733333333333334,
+      "probes": 0.19833333333333333,
+      "reward": 0.9634166666666666,
+      "acc_ambiguous": 0.8987341772151899,
+      "probes_ambiguous": 0.6645569620253164,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9766666666666667,
+      "probes": 0.5883333333333334,
+      "reward": 0.9472499999999998,
+      "acc_ambiguous": 0.9113924050632911,
+      "probes_ambiguous": 1.8860759493670887,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.975,
+      "probes": 0.17166666666666666,
+      "reward": 0.9664166666666665,
+      "acc_ambiguous": 0.9050632911392406,
+      "probes_ambiguous": 0.6392405063291139,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9666666666666667,
+      "probes": 0.14666666666666667,
+      "reward": 0.9593333333333331,
+      "acc_ambiguous": 0.8734177215189873,
+      "probes_ambiguous": 0.5569620253164557,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.975,
+      "probes": 0.205,
+      "reward": 0.96475,
+      "acc_ambiguous": 0.9050632911392406,
+      "probes_ambiguous": 0.689873417721519,
+      "n_ambiguous": 158
+     }
+    ],
+    "Imitate + RL (prior-randomized)": [
+     {
+      "n": 600,
+      "accuracy": 0.975,
+      "probes": 0.19,
+      "reward": 0.9654999999999999,
+      "acc_ambiguous": 0.9050632911392406,
+      "probes_ambiguous": 0.620253164556962,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.97,
+      "probes": 0.16166666666666665,
+      "reward": 0.9619166666666666,
+      "acc_ambiguous": 0.8860759493670886,
+      "probes_ambiguous": 0.5949367088607594,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9566666666666667,
+      "probes": 0.135,
+      "reward": 0.9499166666666667,
+      "acc_ambiguous": 0.8354430379746836,
+      "probes_ambiguous": 0.5126582278481012,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9716666666666667,
+      "probes": 0.16333333333333333,
+      "reward": 0.9634999999999998,
+      "acc_ambiguous": 0.8924050632911392,
+      "probes_ambiguous": 0.6012658227848101,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.165,
+      "reward": 0.9700833333333333,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.6075949367088608,
+      "n_ambiguous": 158
+     }
+    ],
+    "Imitate + RL (no graph features)": [
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.3416666666666667,
+      "reward": 0.96125,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.9493670886075949,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9766666666666667,
+      "probes": 0.3,
+      "reward": 0.9616666666666667,
+      "acc_ambiguous": 0.9113924050632911,
+      "probes_ambiguous": 0.7911392405063291,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.29833333333333334,
+      "reward": 0.9634166666666668,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.7848101265822784,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.29833333333333334,
+      "reward": 0.9634166666666668,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.7848101265822784,
+      "n_ambiguous": 158
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9783333333333334,
+      "probes": 0.15833333333333333,
+      "reward": 0.9704166666666667,
+      "acc_ambiguous": 0.9177215189873418,
+      "probes_ambiguous": 0.6012658227848101,
+      "n_ambiguous": 158
+     }
+    ]
+   },
+   "vs_expert": {
+    "RL from scratch": [
+     -0.003466666666666665,
+     -0.013784166666666669,
+     0.00696916666666665
+    ],
+    "Imitate + RL (MLP)": [
+     0.010333333333333337,
+     0.0016995833333333372,
+     0.01975166666666666
+    ],
+    "Imitate + RL (GNN)": [
+     0.003733333333333342,
+     -0.00790416666666666,
+     0.015450416666666675
+    ],
+    "Imitate + RL (prior-randomized)": [
+     0.005683333333333334,
+     -0.0030504166666666653,
+     0.01476708333333333
+    ],
+    "Imitate + RL (no graph features)": [
+     0.007533333333333329,
+     0.0024158333333333284,
+     0.012249999999999997
+    ]
+   },
+   "by_kind": {
+    "rules": {
+     "blackhole": 0.49624060150375937,
+     "congestion": 1.0,
+     "packet_loss": 0.9919354838709677,
+     "link_down": 1.0,
+     "high_latency": 0.639344262295082
+    },
+    "expert (hand-written)": {
+     "blackhole": 0.9097744360902256,
+     "congestion": 1.0,
+     "packet_loss": 1.0,
+     "link_down": 1.0,
+     "high_latency": 1.0
+    },
+    "infogain (classical)": {
+     "blackhole": 0.9097744360902256,
+     "congestion": 1.0,
+     "packet_loss": 0.9596774193548387,
+     "link_down": 1.0,
+     "high_latency": 1.0
+    },
+    "RL from scratch": {
+     "link_down": 1.0,
+     "high_latency": 0.937704918032787,
+     "packet_loss": 0.9919354838709677,
+     "congestion": 1.0,
+     "blackhole": 0.9067669172932332
+    },
+    "Imitate + RL (MLP)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 0.9919354838709677,
+     "congestion": 1.0,
+     "blackhole": 0.9082706766917295
+    },
+    "Imitate + RL (GNN)": {
+     "link_down": 1.0,
+     "high_latency": 0.9950819672131146,
+     "packet_loss": 0.9919354838709677,
+     "congestion": 1.0,
+     "blackhole": 0.8917293233082706
+    },
+    "Imitate + RL (prior-randomized)": {
+     "link_down": 1.0,
+     "high_latency": 0.9852459016393442,
+     "packet_loss": 0.9919354838709677,
+     "congestion": 1.0,
+     "blackhole": 0.887218045112782
+    },
+    "Imitate + RL (no graph features)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 0.9919354838709677,
+     "congestion": 1.0,
+     "blackhole": 0.9082706766917295
+    }
+   }
+  },
+  "SHIFT blackhole-heavy": {
+   "n": 600,
+   "baselines": {
+    "rules": {
+     "n": 600,
+     "accuracy": 0.77,
+     "probes": 0.0,
+     "reward": 0.77,
+     "acc_ambiguous": 0.3811659192825112,
+     "probes_ambiguous": 0.0,
+     "n_ambiguous": 223
+    },
+    "expert (hand-written)": {
+     "n": 600,
+     "accuracy": 0.96,
+     "probes": 0.6383333333333333,
+     "reward": 0.9280833333333331,
+     "acc_ambiguous": 0.8923766816143498,
+     "probes_ambiguous": 1.7174887892376682,
+     "n_ambiguous": 223
+    },
+    "infogain (classical)": {
+     "n": 600,
+     "accuracy": 0.9533333333333334,
+     "probes": 4.048333333333333,
+     "reward": 0.7509166666666668,
+     "acc_ambiguous": 0.8923766816143498,
+     "probes_ambiguous": 5.605381165919282,
+     "n_ambiguous": 223
+    }
+   },
+   "learned": {
+    "RL from scratch": [
+     {
+      "n": 600,
+      "accuracy": 0.9666666666666667,
+      "probes": 0.09333333333333334,
+      "reward": 0.9620000000000001,
+      "acc_ambiguous": 0.9103139013452914,
+      "probes_ambiguous": 0.08968609865470852,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9666666666666667,
+      "probes": 0.09,
+      "reward": 0.9621666666666666,
+      "acc_ambiguous": 0.9103139013452914,
+      "probes_ambiguous": 0.08071748878923767,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.965,
+      "probes": 0.09333333333333334,
+      "reward": 0.9603333333333334,
+      "acc_ambiguous": 0.905829596412556,
+      "probes_ambiguous": 0.08968609865470852,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9533333333333334,
+      "probes": 0.0,
+      "reward": 0.9533333333333334,
+      "acc_ambiguous": 0.874439461883408,
+      "probes_ambiguous": 0.0,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9666666666666667,
+      "probes": 0.09166666666666666,
+      "reward": 0.9620833333333333,
+      "acc_ambiguous": 0.9103139013452914,
+      "probes_ambiguous": 0.08520179372197309,
+      "n_ambiguous": 223
+     }
+    ],
+    "Imitate + RL (MLP)": [
+     {
+      "n": 600,
+      "accuracy": 0.9616666666666667,
+      "probes": 0.056666666666666664,
+      "reward": 0.9588333333333332,
+      "acc_ambiguous": 0.8968609865470852,
+      "probes_ambiguous": 0.11210762331838565,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9666666666666667,
+      "probes": 0.045,
+      "reward": 0.9644166666666666,
+      "acc_ambiguous": 0.9103139013452914,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9633333333333334,
+      "probes": 0.11333333333333333,
+      "reward": 0.9576666666666666,
+      "acc_ambiguous": 0.9013452914798207,
+      "probes_ambiguous": 0.14349775784753363,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9683333333333334,
+      "probes": 0.03666666666666667,
+      "reward": 0.9665000000000001,
+      "acc_ambiguous": 0.9147982062780269,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.965,
+      "probes": 0.023333333333333334,
+      "reward": 0.9638333333333334,
+      "acc_ambiguous": 0.905829596412556,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     }
+    ],
+    "Imitate + RL (GNN)": [
+     {
+      "n": 600,
+      "accuracy": 0.96,
+      "probes": 0.035,
+      "reward": 0.95825,
+      "acc_ambiguous": 0.8923766816143498,
+      "probes_ambiguous": 0.06726457399103139,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9666666666666667,
+      "probes": 0.5916666666666667,
+      "reward": 0.9370833333333334,
+      "acc_ambiguous": 0.9103139013452914,
+      "probes_ambiguous": 1.4304932735426008,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9633333333333334,
+      "probes": 0.023333333333333334,
+      "reward": 0.9621666666666667,
+      "acc_ambiguous": 0.9013452914798207,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9616666666666667,
+      "probes": 0.021666666666666667,
+      "reward": 0.9605833333333333,
+      "acc_ambiguous": 0.8968609865470852,
+      "probes_ambiguous": 0.05829596412556054,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.96,
+      "probes": 0.03,
+      "reward": 0.9585,
+      "acc_ambiguous": 0.8923766816143498,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     }
+    ],
+    "Imitate + RL (prior-randomized)": [
+     {
+      "n": 600,
+      "accuracy": 0.96,
+      "probes": 0.035,
+      "reward": 0.95825,
+      "acc_ambiguous": 0.8923766816143498,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9616666666666667,
+      "probes": 0.028333333333333332,
+      "reward": 0.9602500000000002,
+      "acc_ambiguous": 0.8968609865470852,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9616666666666667,
+      "probes": 0.021666666666666667,
+      "reward": 0.9605833333333333,
+      "acc_ambiguous": 0.8968609865470852,
+      "probes_ambiguous": 0.05829596412556054,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9616666666666667,
+      "probes": 0.028333333333333332,
+      "reward": 0.9602500000000002,
+      "acc_ambiguous": 0.8968609865470852,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9666666666666667,
+      "probes": 0.028333333333333332,
+      "reward": 0.9652500000000002,
+      "acc_ambiguous": 0.9103139013452914,
+      "probes_ambiguous": 0.06278026905829596,
+      "n_ambiguous": 223
+     }
+    ],
+    "Imitate + RL (no graph features)": [
+     {
+      "n": 600,
+      "accuracy": 0.96,
+      "probes": 0.14166666666666666,
+      "reward": 0.9529166666666666,
+      "acc_ambiguous": 0.8923766816143498,
+      "probes_ambiguous": 0.21973094170403587,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9583333333333334,
+      "probes": 0.08833333333333333,
+      "reward": 0.9539166666666667,
+      "acc_ambiguous": 0.8878923766816144,
+      "probes_ambiguous": 0.07623318385650224,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.96,
+      "probes": 0.08833333333333333,
+      "reward": 0.9555833333333333,
+      "acc_ambiguous": 0.8923766816143498,
+      "probes_ambiguous": 0.07623318385650224,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.95,
+      "probes": 0.08833333333333333,
+      "reward": 0.9455833333333333,
+      "acc_ambiguous": 0.8654708520179372,
+      "probes_ambiguous": 0.07623318385650224,
+      "n_ambiguous": 223
+     },
+     {
+      "n": 600,
+      "accuracy": 0.96,
+      "probes": 0.021666666666666667,
+      "reward": 0.9589166666666668,
+      "acc_ambiguous": 0.8923766816143498,
+      "probes_ambiguous": 0.05829596412556054,
+      "n_ambiguous": 223
+     }
+    ]
+   },
+   "vs_expert": {
+    "RL from scratch": [
+     0.0319,
+     0.02038333333333334,
+     0.044650833333333334
+    ],
+    "Imitate + RL (MLP)": [
+     0.034166666666666665,
+     0.022782500000000004,
+     0.04646916666666666
+    ],
+    "Imitate + RL (GNN)": [
+     0.027233333333333345,
+     0.013449583333333346,
+     0.04113333333333335
+    ],
+    "Imitate + RL (prior-randomized)": [
+     0.03283333333333334,
+     0.02022833333333334,
+     0.04501666666666668
+    ],
+    "Imitate + RL (no graph features)": [
+     0.0253,
+     0.02103291666666667,
+     0.02963375
+    ]
+   },
+   "by_kind": {
+    "rules": {
+     "link_down": 1.0,
+     "blackhole": 0.6606217616580311,
+     "congestion": 1.0,
+     "high_latency": 0.8541666666666666,
+     "packet_loss": 1.0
+    },
+    "expert (hand-written)": {
+     "link_down": 1.0,
+     "blackhole": 0.9378238341968912,
+     "congestion": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0
+    },
+    "infogain (classical)": {
+     "link_down": 1.0,
+     "blackhole": 0.9378238341968912,
+     "congestion": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 0.9259259259259259
+    },
+    "RL from scratch": {
+     "link_down": 1.0,
+     "high_latency": 0.975,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9466321243523316
+    },
+    "Imitate + RL (MLP)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9455958549222798
+    },
+    "Imitate + RL (GNN)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9414507772020725
+    },
+    "Imitate + RL (prior-randomized)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9414507772020725
+    },
+    "Imitate + RL (no graph features)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9341968911917098
+    }
+   }
+  },
+  "SHIFT latency-heavy": {
+   "n": 600,
+   "baselines": {
+    "rules": {
+     "n": 600,
+     "accuracy": 0.865,
+     "probes": 0.0,
+     "reward": 0.865,
+     "acc_ambiguous": 0.4413793103448276,
+     "probes_ambiguous": 0.0,
+     "n_ambiguous": 145
+    },
+    "expert (hand-written)": {
+     "n": 600,
+     "accuracy": 0.995,
+     "probes": 0.3233333333333333,
+     "reward": 0.9788333333333332,
+     "acc_ambiguous": 0.9793103448275862,
+     "probes_ambiguous": 1.3379310344827586,
+     "n_ambiguous": 145
+    },
+    "infogain (classical)": {
+     "n": 600,
+     "accuracy": 0.9883333333333333,
+     "probes": 1.3033333333333332,
+     "reward": 0.9231666666666666,
+     "acc_ambiguous": 0.9793103448275862,
+     "probes_ambiguous": 2.5310344827586206,
+     "n_ambiguous": 145
+    }
+   },
+   "learned": {
+    "RL from scratch": [
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.7533333333333333,
+      "reward": 0.9573333333333335,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 1.2413793103448276,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9983333333333333,
+      "probes": 0.7566666666666667,
+      "reward": 0.9604999999999999,
+      "acc_ambiguous": 0.993103448275862,
+      "probes_ambiguous": 1.2551724137931035,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9933333333333333,
+      "probes": 0.7533333333333333,
+      "reward": 0.9556666666666668,
+      "acc_ambiguous": 0.9724137931034482,
+      "probes_ambiguous": 1.2413793103448276,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.895,
+      "probes": 0.0,
+      "reward": 0.895,
+      "acc_ambiguous": 0.5655172413793104,
+      "probes_ambiguous": 0.0,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.765,
+      "reward": 0.9567499999999999,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 1.289655172413793,
+      "n_ambiguous": 145
+     }
+    ],
+    "Imitate + RL (MLP)": [
+     {
+      "n": 600,
+      "accuracy": 0.9933333333333333,
+      "probes": 0.355,
+      "reward": 0.9755833333333331,
+      "acc_ambiguous": 0.9724137931034482,
+      "probes_ambiguous": 0.9379310344827586,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.39166666666666666,
+      "reward": 0.9754166666666667,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 0.9379310344827586,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9933333333333333,
+      "probes": 0.755,
+      "reward": 0.9555833333333333,
+      "acc_ambiguous": 0.9724137931034482,
+      "probes_ambiguous": 1.2482758620689656,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9966666666666667,
+      "probes": 0.3433333333333333,
+      "reward": 0.9795,
+      "acc_ambiguous": 0.9862068965517241,
+      "probes_ambiguous": 0.9172413793103448,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9966666666666667,
+      "probes": 0.215,
+      "reward": 0.9859166666666666,
+      "acc_ambiguous": 0.9862068965517241,
+      "probes_ambiguous": 0.8896551724137931,
+      "n_ambiguous": 145
+     }
+    ],
+    "Imitate + RL (GNN)": [
+     {
+      "n": 600,
+      "accuracy": 0.9983333333333333,
+      "probes": 0.28,
+      "reward": 0.9843333333333332,
+      "acc_ambiguous": 0.993103448275862,
+      "probes_ambiguous": 0.9724137931034482,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 1.0,
+      "probes": 0.8516666666666667,
+      "reward": 0.9574166666666666,
+      "acc_ambiguous": 1.0,
+      "probes_ambiguous": 1.6482758620689655,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 1.0,
+      "probes": 0.22666666666666666,
+      "reward": 0.9886666666666666,
+      "acc_ambiguous": 1.0,
+      "probes_ambiguous": 0.9241379310344827,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9983333333333333,
+      "probes": 0.21166666666666667,
+      "reward": 0.98775,
+      "acc_ambiguous": 0.993103448275862,
+      "probes_ambiguous": 0.8758620689655172,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9966666666666667,
+      "probes": 0.2683333333333333,
+      "reward": 0.9832500000000001,
+      "acc_ambiguous": 0.9862068965517241,
+      "probes_ambiguous": 0.9241379310344827,
+      "n_ambiguous": 145
+     }
+    ],
+    "Imitate + RL (prior-randomized)": [
+     {
+      "n": 600,
+      "accuracy": 0.9933333333333333,
+      "probes": 0.3,
+      "reward": 0.9783333333333334,
+      "acc_ambiguous": 0.9724137931034482,
+      "probes_ambiguous": 0.903448275862069,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9916666666666667,
+      "probes": 0.23,
+      "reward": 0.9801666666666667,
+      "acc_ambiguous": 0.9655172413793104,
+      "probes_ambiguous": 0.8827586206896552,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9866666666666667,
+      "probes": 0.20166666666666666,
+      "reward": 0.9765833333333334,
+      "acc_ambiguous": 0.9448275862068966,
+      "probes_ambiguous": 0.8344827586206897,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.23166666666666666,
+      "reward": 0.9834166666666668,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 0.8896551724137931,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.23166666666666666,
+      "reward": 0.9834166666666668,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 0.8896551724137931,
+      "n_ambiguous": 145
+     }
+    ],
+    "Imitate + RL (no graph features)": [
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.7733333333333333,
+      "reward": 0.9563333333333333,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 1.3241379310344827,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.7683333333333333,
+      "reward": 0.9565833333333332,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 1.303448275862069,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.7683333333333333,
+      "reward": 0.9565833333333332,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 1.303448275862069,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.9933333333333333,
+      "probes": 0.7683333333333333,
+      "reward": 0.9549166666666665,
+      "acc_ambiguous": 0.9724137931034482,
+      "probes_ambiguous": 1.303448275862069,
+      "n_ambiguous": 145
+     },
+     {
+      "n": 600,
+      "accuracy": 0.995,
+      "probes": 0.22333333333333333,
+      "reward": 0.9838333333333332,
+      "acc_ambiguous": 0.9793103448275862,
+      "probes_ambiguous": 0.9241379310344827,
+      "n_ambiguous": 145
+     }
+    ]
+   },
+   "vs_expert": {
+    "RL from scratch": [
+     -0.033783333333333346,
+     -0.03975,
+     -0.02810000000000001
+    ],
+    "Imitate + RL (MLP)": [
+     -0.00443333333333333,
+     -0.007266666666666663,
+     -0.0016999999999999982
+    ],
+    "Imitate + RL (GNN)": [
+     0.0014500000000000075,
+     -0.0031841666666666594,
+     0.007250000000000006
+    ],
+    "Imitate + RL (prior-randomized)": [
+     0.0015499999999999993,
+     -0.002334166666666667,
+     0.00476708333333333
+    ],
+    "Imitate + RL (no graph features)": [
+     -0.017183333333333353,
+     -0.020033750000000024,
+     -0.014382916666666684
+    ]
+   },
+   "by_kind": {
+    "rules": {
+     "high_latency": 0.8411458333333334,
+     "blackhole": 0.5918367346938775,
+     "congestion": 1.0,
+     "link_down": 1.0,
+     "packet_loss": 1.0
+    },
+    "expert (hand-written)": {
+     "high_latency": 1.0,
+     "blackhole": 0.9387755102040817,
+     "congestion": 1.0,
+     "link_down": 1.0,
+     "packet_loss": 1.0
+    },
+    "infogain (classical)": {
+     "high_latency": 1.0,
+     "blackhole": 0.9387755102040817,
+     "congestion": 1.0,
+     "link_down": 1.0,
+     "packet_loss": 0.9285714285714286
+    },
+    "RL from scratch": {
+     "link_down": 1.0,
+     "high_latency": 0.96875,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9428571428571428
+    },
+    "Imitate + RL (MLP)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9387755102040817
+    },
+    "Imitate + RL (GNN)": {
+     "link_down": 1.0,
+     "high_latency": 0.9994791666666668,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9877551020408163
+    },
+    "Imitate + RL (prior-randomized)": {
+     "link_down": 1.0,
+     "high_latency": 0.996875,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9306122448979591
+    },
+    "Imitate + RL (no graph features)": {
+     "link_down": 1.0,
+     "high_latency": 1.0,
+     "packet_loss": 1.0,
+     "congestion": 1.0,
+     "blackhole": 0.9346938775510203
+    }
+   }
+  }
+ },
+ "sweep": {
+  "expert (hand-written)": [
+   {
+    "n": 1000,
+    "accuracy": 0.988,
+    "probes": 0.268,
+    "reward": 0.9745999999999999,
+    "acc_ambiguous": 0.9333333333333333,
+    "probes_ambiguous": 1.488888888888889,
+    "n_ambiguous": 180
+   }
+  ],
+  "infogain (classical)": [
+   {
+    "n": 1000,
+    "accuracy": 0.97,
+    "probes": 1.794,
+    "reward": 0.8802999999999999,
+    "acc_ambiguous": 0.9333333333333333,
+    "probes_ambiguous": 4.016666666666667,
+    "n_ambiguous": 180
+   }
+  ],
+  "cost 0.02": [
+   {
+    "n": 1000,
+    "accuracy": 0.983,
+    "probes": 0.261,
+    "reward": 0.9777800000000001,
+    "acc_ambiguous": 0.9055555555555556,
+    "probes_ambiguous": 0.6888888888888889,
+    "n_ambiguous": 180
+   },
+   {
+    "n": 1000,
+    "accuracy": 0.99,
+    "probes": 0.262,
+    "reward": 0.9847600000000001,
+    "acc_ambiguous": 0.9444444444444444,
+    "probes_ambiguous": 0.6944444444444444,
+    "n_ambiguous": 180
+   },
+   {
+    "n": 1000,
+    "accuracy": 0.99,
+    "probes": 0.101,
+    "reward": 0.98798,
+    "acc_ambiguous": 0.9444444444444444,
+    "probes_ambiguous": 0.45555555555555555,
+    "n_ambiguous": 180
+   }
+  ],
+  "cost 0.15": [
+   {
+    "n": 1000,
+    "accuracy": 0.99,
+    "probes": 0.079,
+    "reward": 0.97815,
+    "acc_ambiguous": 0.9444444444444444,
+    "probes_ambiguous": 0.4388888888888889,
+    "n_ambiguous": 180
+   },
+   {
+    "n": 1000,
+    "accuracy": 0.99,
+    "probes": 0.08,
+    "reward": 0.978,
+    "acc_ambiguous": 0.9444444444444444,
+    "probes_ambiguous": 0.4444444444444444,
+    "n_ambiguous": 180
+   },
+   {
+    "n": 1000,
+    "accuracy": 0.989,
+    "probes": 0.079,
+    "reward": 0.97715,
+    "acc_ambiguous": 0.9388888888888889,
+    "probes_ambiguous": 0.4388888888888889,
+    "n_ambiguous": 180
+   }
+  ],
+  "cost 0.3": [
+   {
+    "n": 1000,
+    "accuracy": 0.988,
+    "probes": 0.073,
+    "reward": 0.9661,
+    "acc_ambiguous": 0.9333333333333333,
+    "probes_ambiguous": 0.40555555555555556,
+    "n_ambiguous": 180
+   },
+   {
+    "n": 1000,
+    "accuracy": 0.987,
+    "probes": 0.073,
+    "reward": 0.9651,
+    "acc_ambiguous": 0.9277777777777778,
+    "probes_ambiguous": 0.40555555555555556,
+    "n_ambiguous": 180
+   },
+   {
+    "n": 1000,
+    "accuracy": 0.949,
+    "probes": 0.0,
+    "reward": 0.949,
+    "acc_ambiguous": 0.7166666666666667,
+    "probes_ambiguous": 0.0,
+    "n_ambiguous": 180
+   }
+  ]
+ }
+}

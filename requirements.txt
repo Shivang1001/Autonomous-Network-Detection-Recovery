@@ -1,0 +1,6 @@
+# Core pipeline, simulator, scripted LLM stand-in, tests: Python 3.10+ standard library only.
+numpy>=1.24         # learning-to-probe (netsage.rl) and the 'rl' diagnosis mode
+matplotlib>=3.5     # optional: figures from the study
+streamlit>=1.30     # optional: dashboard (brings pandas)
+anthropic>=0.40     # optional: Claude as the LLM investigator (paid). Free options (Groq, Gemini, Ollama) need no package.
+# Mininet is NOT a pip package:  sudo apt install mininet iperf traceroute iproute2 iptables   (Linux/WSL2 only)
